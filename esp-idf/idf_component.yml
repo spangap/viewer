@@ -4,6 +4,7 @@ version: "0.1.0"
 license: "Apache-2.0"
 targets:
   - esp32s3
+  - esp32p4
 # Cross-straddle deps go in straddle.yaml's requires:/additional_installs:, not
 # here. MD4C is vendored under md4c/ (not a registry component). Only the IDF
 # baseline is declared.
