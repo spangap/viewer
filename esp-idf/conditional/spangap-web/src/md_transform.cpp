@@ -23,7 +23,7 @@
 
 #include "md4c-html.h"
 
-#include "esp_heap_caps.h"
+#include "mem.h"
 
 #include <string>
 #include <cctype>
@@ -168,7 +168,7 @@ static bool mdTransform(const char* name, const uint8_t* in, size_t inLen,
     doc += body;
     doc += DOC_TAIL;
 
-    uint8_t* buf = (uint8_t*)heap_caps_malloc(doc.size(), MALLOC_CAP_SPIRAM);
+    uint8_t* buf = (uint8_t*)gp_alloc(doc.size());
     if (!buf) return false;
     memcpy(buf, doc.data(), doc.size());
     *out = buf;
