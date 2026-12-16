@@ -45,7 +45,7 @@ vendored [MD4C](https://github.com/mity/md4c). Detail in
 lcdview            # print the current LCD location
 lcdview <url>      # open a document on the LCD  (a path, file://, or http(s)://)
 webview            # print the current web Viewer location
-webview <path>     # open a LOCAL document in the web Viewer window
+webview <path>     # open a LOCAL document in the web Viewer window (e.g. /sdcard/x.md)
 ```
 
 `webview` is always compiled (LCD-independent); it just sets the ephemeral key

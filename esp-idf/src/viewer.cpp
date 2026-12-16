@@ -13,12 +13,18 @@
 #include "spangap.h"      /* cli.h + storage.h */
 #include "storage.h"
 
+#include <cstring>
 #include <string>
 
 static void cliWebview(const char* args) {
+    if (args && !strcmp(args, "help")) {
+        cliPrintf("%-*s web Viewer location; open a LOCAL doc in it\n", CLI_HELP_COL, "webview [<path>]");
+        return;
+    }
     if (args && cliWantsHelp(args)) {
-        cliPrintf("%-*s open a LOCAL doc in the web Viewer window (e.g. /sdcard/x.md)\n",
-                  CLI_HELP_COL, "webview <path>");
+        cliPrintf("usage: webview [<path>]\n");
+        cliPrintf("  (none)  show the web Viewer's current location\n");
+        cliPrintf("  <path>  open a LOCAL doc in the web Viewer window (e.g. /sdcard/x.md)\n");
         return;
     }
     if (!args || !*args) {

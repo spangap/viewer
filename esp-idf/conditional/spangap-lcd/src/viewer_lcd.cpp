@@ -914,10 +914,14 @@ void ViewerApp::onClose() { s_page = nullptr; s_bar = nullptr; s_urlbar = nullpt
 /* ─────────────── CLI + Settings ─────────────── */
 
 static void cliViewer(const char* args) {
+    if (args && !strcmp(args, "help")) {
+        cliPrintf("%-*s LCD viewer location; open a path or URL\n", CLI_HELP_COL, "lcdview [<url>]");
+        return;
+    }
     if (args && cliWantsHelp(args)) {
-        cliPrintf("%-*s show current location\n", CLI_HELP_COL, "lcdview");
-        cliPrintf("%-*s open a document on the LCD (a path, file://, or http(s)://)\n",
-                  CLI_HELP_COL, "lcdview <url>");
+        cliPrintf("usage: lcdview [<url>]\n");
+        cliPrintf("  (none)  show the current location\n");
+        cliPrintf("  <url>   open a document on the LCD (a path, file://, or http(s)://)\n");
         return;
     }
     if (!args || !*args) {
